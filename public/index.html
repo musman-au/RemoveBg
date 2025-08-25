@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Aiiiman</title>
+    <link rel="icon" type="image/png" href="/au.png" />
+  </head>
+  <body class="bg-gray-900 text-white font-[Montserrat]">
+    <div class="flex flex-col min-h-screen">
+      <header class="bg-gray-900 border-b border-gray-700">
+        <nav
+          class="mx-auto max-w-7xl flex items-center justify-between px-6 py-4"
+        >
+          <div>
+            <a href="#" class="text-indigo-500 font-bold text-2xl"
+              >Background Remover</a
+            >
+          </div>
+          <div class="flex gap-10 items-center">
+            <div class="relative group">
+              <button
+                class="flex items-center gap-1 text-sm font-semibold text-white hover:text-indigo-400"
+              >
+                Features
+                <svg
+                  class="h-5 w-5 text-gray-400 group-hover:text-indigo-400 transition"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+              <div
+                class="absolute left-0 top-full hidden w-72 rounded-xl bg-gray-800 shadow-lg ring-1 ring-gray-700 group-hover:block"
+              >
+                <div class="p-4 space-y-4">
+                  <a
+                    href="#"
+                    class="block rounded-lg p-3 hover:bg-gray-700 transition"
+                  >
+                    <h3 class="text-indigo-400 font-semibold">Analytics</h3>
+                    <p class="text-sm text-gray-300">
+                      Understand your traffic sources
+                    </p>
+                  </a>
+                  <a
+                    href="#"
+                    class="block rounded-lg p-3 hover:bg-gray-700 transition"
+                  >
+                    <h3 class="text-indigo-400 font-semibold">Engagement</h3>
+                    <p class="text-sm text-gray-300">
+                      Connect with your customers
+                    </p>
+                  </a>
+                  <a
+                    href="#"
+                    class="block rounded-lg p-3 hover:bg-gray-700 transition"
+                  >
+                    <h3 class="text-indigo-400 font-semibold">Security</h3>
+                    <p class="text-sm text-gray-300">
+                      Keep your data safe & secure
+                    </p>
+                  </a>
+                </div>
+                <div class="border-t border-gray-700 p-3">
+                  <a
+                    href="#"
+                    class="block text-sm text-gray-300 hover:text-indigo-400"
+                    >View all products →</a
+                  >
+                </div>
+              </div>
+            </div>
+            <a
+              href="./product.html"
+              class="text-sm font-semibold text-white hover:text-indigo-400"
+              >Product</a
+            >
+            <a
+              href="#"
+              class="text-sm font-semibold text-white hover:text-indigo-400"
+              >Marketplace</a
+            >
+            <a
+              href="#"
+              class="text-sm font-semibold text-white hover:text-indigo-400"
+              >Company</a
+            >
+          </div>
+          <div>
+            <a
+              href="#"
+              class="text-sm font-semibold text-white hover:text-indigo-400"
+            >
+              Log in →
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <section
+        class="bg-gray-900 flex items-center justify-center min-h-screen"
+      >
+        <div
+          class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-3xl text-center"
+        >
+          <h1 class="text-2xl font-bold mb-6 text-gray-700">
+            Background Remover
+          </h1>
+
+          <!-- Tabs -->
+          <div class="flex border-b mb-4">
+            <button
+              id="tabFile"
+              class="w-1/2 py-2 font-semibold border-b-2 hover:border-blue-700 text-blue-900"
+            >
+              Upload File
+            </button>
+            <button
+              id="tabUrl"
+              class="w-1/2 py-2 font-semibold border-b-2 hover:border-blue-700 text-blue-900"
+            >
+              Upload URL
+            </button>
+          </div>
+
+          <!-- File Upload Section -->
+          <div id="fileSection" class="space-y-4">
+            <input
+              type="file"
+              id="imageInput"
+              class="hidden"
+              accept="image/*"
+            />
+            <label
+              for="imageInput"
+              id="chooseFileBtn"
+              class="cursor-pointer bg-gray-200 hover:bg-gray-300 font-semibold py-2 px-4 rounded-lg shadow text-gray-800 inline-block"
+            >
+              Choose File
+            </label>
+          </div>
+
+          <!-- URL Section -->
+          <div id="urlSection" class="hidden space-y-4">
+            <div>
+              <input
+                type="text"
+                id="imageUrl"
+                placeholder="Enter image URL..."
+                class="w-full border px-3 py-2 rounded-lg text-black"
+              />
+              <!-- Error Message -->
+              <p id="urlError" class="text-red-500 text-sm mt-1 hidden">
+                Please fill out this field!
+              </p>
+            </div>
+            <button
+              id="previewUrlBtn"
+              class="bg-gray-800 hover:bg-gray-900 text-white py-3 px-4 rounded-full"
+            >
+              Preview from URL
+            </button>
+          </div>
+
+          <!-- Preview Area -->
+          <div id="previewBox" class="mt-6 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Original -->
+              <div class="relative">
+                <h2 class="font-semibold mb-2 text-gray-700">Original</h2>
+                <div class="relative w-full">
+                  <img
+                    id="originalImage"
+                    class="w-full rounded-lg shadow-md transition duration-300"
+                  />
+                  <!-- Loader + Blur -->
+                  <div
+                    id="loaderOverlay"
+                    class="absolute inset-0 flex items-center justify-center bg-black/30 rounded-lg hidden"
+                  >
+                    <div
+                      class="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin z-10"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Removed -->
+              <div>
+                <h2 class="font-semibold mb-2 text-gray-700">
+                  Removed Background
+                </h2>
+                <img
+                  id="previewImage"
+                  class="w-full rounded-lg shadow-md transition duration-300"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Remove Button -->
+          <button
+            id="removeBtn"
+            class="bg-gray-800 hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded-full shadow mt-6 hidden"
+          >
+            Remove Background
+          </button>
+
+          <!-- Download Button -->
+          <a
+            id="downloadLink"
+            class="mt-4 hidden bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-full shadow inline-block"
+            download="output.png"
+          >
+            Download Image
+          </a>
+        </div>
+      </section>
+
+      <footer class="bg-gray-900 text-white py-6">
+        <div class="mx-auto border-t border-gray-700 pt-6">
+          <p class="text-center text-lg">
+            © By Aiiiman LLC. All Rights Reserved
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
